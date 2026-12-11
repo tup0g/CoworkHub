@@ -1,0 +1,51 @@
+@model BookingListViewModel
+@{ ViewData["Title"] = "Бронювання"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Бронювання</h1>
+    <a class="btn btn-primary" asp-action="Create" id="booking-create">Нове бронювання</a>
+</div>
+<form method="get" class="row g-2 align-items-end mb-3" id="filter-form">
+    <div class="col-auto">
+        <label class="form-label" for="roomId">Кімната</label>
+        <select name="roomId" id="roomId" class="form-select">
+            <option value="">Усі кімнати</option>
+            @foreach (var r in Model.Rooms)
+            {
+                <option value="@r.Id" selected="@(Model.RoomId == r.Id)">@r.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <label class="form-label" for="status">Стан</label>
+        <select name="status" id="status" class="form-select">
+            <option value="">Усі</option>
+            <option value="Active" selected="@(Model.Status == BookingStatus.Active)">Активні</option>
+            <option value="Cancelled" selected="@(Model.Status == BookingStatus.Cancelled)">Скасовані</option>
+        </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-secondary" type="submit" id="filter-apply">Фільтрувати</button></div>
+</form>
+@if (Model.Bookings.Count == 0)
+{
+    <p class="text-muted" id="bookings-empty">Бронювань за цими умовами немає.</p>
+}
+else
+{
+<table class="table table-hover" id="bookings-table">
+    <thead><tr><th>№</th><th>Кімната</th><th>Учасник</th><th>Час</th><th>Осіб</th><th>Вартість</th><th>Стан</th></tr></thead>
+    <tbody>
+    @foreach (var b in Model.Bookings)
+    {
+        <tr class="booking-row" data-id="@b.Id">
+            <td><a asp-action="Details" asp-route-id="@b.Id">@b.Id</a></td>
+            <td class="booking-room">@b.Room?.Name</td>
+            <td class="booking-member">@b.Member?.FullName</td>
+            <td>@Format.DateTime(b.Start)–@Format.Time(b.End)</td>
+            <td>@b.Guests</td>
+            <td class="booking-price">@Format.Money(b.Price)</td>
+            <td class="booking-status">@Format.Status(b.Status)</td>
+        </tr>
+    }
+    </tbody>
+</table>
+}

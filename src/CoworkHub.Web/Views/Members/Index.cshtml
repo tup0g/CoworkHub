@@ -1,0 +1,19 @@
+@model List<Member>
+@{ ViewData["Title"] = "Учасники"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Учасники</h1>
+    <a class="btn btn-primary" id="member-create" asp-action="Create">Зареєструвати учасника</a>
+</div>
+<table class="table table-hover" id="members-table">
+    <thead><tr><th>Ім'я</th><th>Email</th><th>Тариф</th></tr></thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr data-email="@m.Email">
+            <td><a asp-action="Details" asp-route-id="@m.Id" class="member-link">@m.FullName</a></td>
+            <td class="member-email">@m.Email</td>
+            <td class="member-tier">@Format.Tier(m.Tier)</td>
+        </tr>
+    }
+    </tbody>
+</table>

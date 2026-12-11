@@ -1,0 +1,54 @@
+@model RoomDetailsViewModel
+@{ ViewData["Title"] = Model.Room.Name; }
+<div class="d-flex justify-content-between align-items-center">
+    <h1 id="room-title">@Model.Room.Name</h1>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Room.Id" class="btn btn-outline-secondary" id="room-edit">Редагувати</a>
+        <a asp-action="Delete" asp-route-id="@Model.Room.Id" class="btn btn-outline-danger" id="room-delete">Видалити</a>
+    </div>
+</div>
+<p class="text-muted">@Model.Room.Description</p>
+<p>Місткість: <b id="room-capacity">@Model.Room.Capacity</b> осіб · Ціна: <b id="room-rate">@Format.Money(Model.Room.HourlyRate)</b>/год ·
+   @(Model.Room.IsActive ? "доступна для бронювання" : "вимкнена")</p>
+
+<form method="get" asp-action="Details" asp-route-id="@Model.Room.Id" class="row g-2 align-items-end mb-3" id="schedule-form">
+    <div class="col-auto">
+        <label class="form-label" for="date">Розклад на дату</label>
+        <input type="date" name="date" id="date" value="@Model.Date.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-secondary" id="schedule-show">Показати</button></div>
+</form>
+
+<h5>Бронювання на <span id="schedule-date">@Format.Date(Model.Date)</span></h5>
+@if (Model.Bookings.Count == 0)
+{
+    <p class="text-muted" id="schedule-empty">Бронювань немає.</p>
+}
+else
+{
+    <table class="table table-sm" id="schedule-table">
+        <thead><tr><th>Час</th><th>Учасник</th><th>Осіб</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var b in Model.Bookings)
+        {
+            <tr class="schedule-row" data-start="@Format.Time(b.Start)">
+                <td>@Format.Time(b.Start)–@Format.Time(b.End)</td><td>@b.Member?.FullName</td><td>@b.Guests</td>
+                <td><a asp-controller="Bookings" asp-action="Details" asp-route-id="@b.Id">№@b.Id</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<h5>Вільні слоти (<span id="free-count">@Model.FreeSlots.Count</span>)</h5>
+<div id="free-slots" class="d-flex flex-wrap gap-1">
+    @if (Model.Room.IsActive)
+    {
+        foreach (var s in Model.FreeSlots)
+        {
+            <a class="btn btn-sm btn-outline-success free-slot" data-time="@s.ToString("HH:mm")"
+               asp-controller="Bookings" asp-action="Create" asp-route-roomId="@Model.Room.Id"
+               asp-route-date="@Model.Date.ToString("yyyy-MM-dd")" asp-route-time="@s.ToString("HH:mm")">@s.ToString("HH:mm")</a>
+        }
+    }
+</div>

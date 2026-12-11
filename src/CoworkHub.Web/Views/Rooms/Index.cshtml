@@ -1,0 +1,21 @@
+@model List<Room>
+@{ ViewData["Title"] = "Кімнати"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Кімнати</h1>
+    <a class="btn btn-primary" id="room-create" asp-action="Create">Додати кімнату</a>
+</div>
+<table class="table table-hover align-middle" id="rooms-table">
+    <thead><tr><th>Назва</th><th>Місткість</th><th>Ціна за годину</th><th>Стан</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr data-room="@r.Name">
+            <td><a asp-action="Details" asp-route-id="@r.Id" class="room-link">@r.Name</a></td>
+            <td class="room-capacity">@r.Capacity</td>
+            <td class="room-rate">@Format.Money(r.HourlyRate)</td>
+            <td class="room-state">@(r.IsActive ? "Доступна" : "Вимкнена")</td>
+            <td class="text-end"><a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-outline-secondary">Редагувати</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

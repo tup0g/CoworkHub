@@ -1,0 +1,8 @@
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success" id="alert-success" role="status">@ok</div>
+}
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger" id="alert-error" role="alert">@err</div>
+}

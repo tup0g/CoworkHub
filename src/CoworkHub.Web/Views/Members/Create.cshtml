@@ -1,0 +1,8 @@
+@model Member
+@{ ViewData["Title"] = "Новий учасник"; }
+<h1>Новий учасник</h1>
+<form asp-action="Create" method="post" novalidate id="member-form" class="col-lg-7">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary" id="member-save">Зберегти</button>
+    <a asp-action="Index" class="btn btn-link">Скасувати</a>
+</form>

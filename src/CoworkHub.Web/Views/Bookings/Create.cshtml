@@ -1,0 +1,50 @@
+@model BookingRequest
+@{ ViewData["Title"] = "Нове бронювання"; }
+<h1>Нове бронювання</h1>
+<p class="text-muted">Коворкінг працює з 08:00 до 22:00. Тривалість від 30 хв до 8 год. Скасування — не пізніше ніж за 2 год.</p>
+<form asp-action="Create" method="post" novalidate id="booking-form" class="col-lg-8">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" id="form-errors"></div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="RoomId" class="form-label"></label>
+            <select asp-for="RoomId" asp-items="ViewBag.Rooms" class="form-select"><option value="0">— оберіть кімнату —</option></select>
+            <span asp-validation-for="RoomId" class="text-danger" id="error-room"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="MemberId" class="form-label"></label>
+            <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select"><option value="0">— оберіть учасника —</option></select>
+            <span asp-validation-for="MemberId" class="text-danger" id="error-member"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="Date" class="form-label"></label>
+            <input asp-for="Date" type="date" class="form-control" />
+            <span asp-validation-for="Date" class="text-danger" id="error-date"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="StartTime" class="form-label"></label>
+            <select asp-for="StartTime" asp-items="ViewBag.Times" class="form-select"><option value="">— час —</option></select>
+            <span asp-validation-for="StartTime" class="text-danger" id="error-time"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="DurationMinutes" class="form-label"></label>
+            <select asp-for="DurationMinutes" asp-items="ViewBag.Durations" class="form-select"></select>
+            <span asp-validation-for="DurationMinutes" class="text-danger" id="error-duration"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="Guests" class="form-label"></label>
+            <input asp-for="Guests" type="text" class="form-control" />
+            <span asp-validation-for="Guests" class="text-danger" id="error-guests"></span>
+        </div>
+        <div class="col-md-8 mb-3">
+            <label asp-for="Purpose" class="form-label"></label>
+            <input asp-for="Purpose" class="form-control" />
+            <span asp-validation-for="Purpose" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary" id="booking-save">Забронювати</button>
+    <a asp-action="Index" class="btn btn-link">Скасувати</a>
+</form>

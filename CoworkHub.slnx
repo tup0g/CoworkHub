@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CoworkHub.Core/CoworkHub.Core.csproj" />
+    <Project Path="src/CoworkHub.Web/CoworkHub.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CoworkHub.UiTests/CoworkHub.UiTests.csproj" />
+    <Project Path="tests/CoworkHub.UnitTests/CoworkHub.UnitTests.csproj" />
+  </Folder>
+</Solution>

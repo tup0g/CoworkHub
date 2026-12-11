@@ -1,0 +1,8 @@
+@model Member
+@{ ViewData["Title"] = "Редагування учасника"; }
+<h1>Редагування учасника</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate id="member-form" class="col-lg-7">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary" id="member-save">Зберегти</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">Скасувати</a>
+</form>

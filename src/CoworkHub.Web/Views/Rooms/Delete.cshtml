@@ -1,0 +1,8 @@
+@model Room
+@{ ViewData["Title"] = "Видалення кімнати"; }
+<h1>Видалити кімнату «@Model.Name»?</h1>
+<p>Разом із кімнатою буде видалено історію її минулих і скасованих бронювань.</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger" id="room-delete-confirm">Так, видалити</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">Скасувати</a>
+</form>

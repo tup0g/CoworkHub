@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — CoworkHub</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" id="brand" asp-controller="Home" asp-action="Index">CoworkHub</a>
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" id="nav-rooms" asp-controller="Rooms" asp-action="Index">Кімнати</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-members" asp-controller="Members" asp-action="Index">Учасники</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-bookings" asp-controller="Bookings" asp-action="Index">Бронювання</a></li>
+                </ul>
+                <a class="btn btn-warning btn-sm" id="nav-new-booking" asp-controller="Bookings" asp-action="Create">+ Нове бронювання</a>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            <partial name="_Alerts" />
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="border-top footer text-muted">
+        <div class="container">CoworkHub — бронювання переговорних кімнат коворкінгу · робочі години 08:00–22:00</div>
+    </footer>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

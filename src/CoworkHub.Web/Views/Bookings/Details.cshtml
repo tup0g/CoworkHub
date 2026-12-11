@@ -1,0 +1,24 @@
+@model BookingDetailsViewModel
+@{ var b = Model.Booking; ViewData["Title"] = $"Бронювання №{b.Id}"; }
+<h1 id="booking-title">Бронювання №@b.Id</h1>
+<dl class="row col-lg-8" id="booking-info">
+    <dt class="col-sm-4">Кімната</dt><dd class="col-sm-8" id="info-room"><a asp-controller="Rooms" asp-action="Details" asp-route-id="@b.RoomId" asp-route-date="@b.Start.ToString("yyyy-MM-dd")">@b.Room?.Name</a></dd>
+    <dt class="col-sm-4">Учасник</dt><dd class="col-sm-8" id="info-member">@b.Member?.FullName (@(b.Member is null ? "" : Format.Tier(b.Member.Tier)))</dd>
+    <dt class="col-sm-4">Час</dt><dd class="col-sm-8" id="info-time">@Format.DateTime(b.Start)–@Format.Time(b.End)</dd>
+    <dt class="col-sm-4">Тривалість</dt><dd class="col-sm-8" id="info-duration">@Format.Duration((int)b.Duration.TotalMinutes)</dd>
+    <dt class="col-sm-4">Кількість осіб</dt><dd class="col-sm-8" id="info-guests">@b.Guests</dd>
+    <dt class="col-sm-4">Мета</dt><dd class="col-sm-8" id="info-purpose">@(b.Purpose ?? "—")</dd>
+    <dt class="col-sm-4">Вартість</dt><dd class="col-sm-8 fw-bold" id="info-price">@Format.Money(b.Price)</dd>
+    <dt class="col-sm-4">Стан</dt><dd class="col-sm-8" id="info-status">@Format.Status(b.Status)</dd>
+</dl>
+@if (b.Status == BookingStatus.Active)
+{
+    <form asp-action="Cancel" asp-route-id="@b.Id" method="post">
+        <button type="submit" class="btn btn-outline-danger" id="booking-cancel">Скасувати бронювання</button>
+        @if (!Model.CanCancel)
+        {
+            <span class="text-muted ms-2" id="cancel-hint">До початку менше 2 год — скасування може бути відхилене.</span>
+        }
+    </form>
+}
+<a asp-action="Index" class="btn btn-link mt-3">До списку бронювань</a>

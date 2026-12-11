@@ -1,0 +1,29 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Головна"; }
+<h1 class="mb-3">Коворкінг CoworkHub</h1>
+<p class="text-muted">Сьогодні: <span id="today">@Format.Date(Model.Today)</span></p>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card text-bg-light"><div class="card-body">
+        <div class="text-muted">Кімнат</div><div class="fs-2 fw-bold" id="stat-rooms">@Model.RoomsCount</div></div></div></div>
+    <div class="col-md-4"><div class="card text-bg-light"><div class="card-body">
+        <div class="text-muted">Учасників</div><div class="fs-2 fw-bold" id="stat-members">@Model.MembersCount</div></div></div></div>
+    <div class="col-md-4"><div class="card text-bg-light"><div class="card-body">
+        <div class="text-muted">Майбутніх бронювань</div><div class="fs-2 fw-bold" id="stat-upcoming">@Model.UpcomingCount</div></div></div></div>
+</div>
+<h4>Бронювання на сьогодні</h4>
+@if (Model.TodayBookings.Count == 0)
+{
+    <p id="today-empty" class="text-muted">На сьогодні бронювань немає.</p>
+}
+else
+{
+    <table class="table table-sm" id="today-table">
+        <thead><tr><th>Час</th><th>Кімната</th><th>Учасник</th><th>Мета</th></tr></thead>
+        <tbody>
+        @foreach (var b in Model.TodayBookings)
+        {
+            <tr><td>@Format.Time(b.Start)–@Format.Time(b.End)</td><td>@b.Room?.Name</td><td>@b.Member?.FullName</td><td>@b.Purpose</td></tr>
+        }
+        </tbody>
+    </table>
+}
